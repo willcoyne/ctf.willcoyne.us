@@ -1,0 +1,7 @@
+# NIGHTJAR organizer secrets — never publish these
+build/
+secret.json
+answer_key.json
+ORGANIZER_GUIDE.md
+MASTER_ANSWER_KEY.json
+__pycache__/

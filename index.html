@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>coyne ctf</title>
+  <meta name="description" content="coyne ctf — capture the flag competitions by Will Coyne." />
+  <meta name="theme-color" content="#05060a" />
+  <meta property="og:title" content="coyne ctf" />
+  <meta property="og:description" content="capture the flag, across dimensions." />
+  <meta property="og:url" content="https://ctf.willcoyne.us/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- you're already looking in the right places. coyne{v13w_s0urc3_1s_th3_f1rst_st3p} -->
+
+  <canvas id="hyperspace" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <a class="brand" href="#" data-goto="hero" aria-label="coyne ctf home">
+      <span class="brand-mark" aria-hidden="true"></span>coyne ctf
+    </a>
+    <nav class="hud-nav" aria-label="sections">
+      <a href="#featured" data-goto="featured">featured</a>
+      <a href="#upcoming" data-goto="upcoming">upcoming</a>
+      <a href="#about" data-goto="about">about</a>
+    </nav>
+  </header>
+
+  <div class="hud hud-coords" aria-hidden="true">
+    <span>x <b id="cx">+0.00</b></span>
+    <span>y <b id="cy">+0.00</b></span>
+    <span>z <b id="cz">0000</b></span>
+    <span>w <b id="cw">0.000</b></span>
+  </div>
+
+  <div class="hud hud-rail" aria-hidden="true">
+    <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+    <div class="rail-ticks" id="railTicks"></div>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="world" id="world">
+
+      <!-- 0 · hero -->
+      <section class="obj screen screen-hero" id="hero" data-z="0" data-label="origin">
+        <p class="kicker">ctf.willcoyne.us</p>
+        <h1 class="title" data-glitch="coyne ctf">coyne ctf</h1>
+        <p class="lede">capture the flag, across dimensions.</p>
+        <p class="scroll-hint"><span class="mouse" aria-hidden="true"></span>scroll to move through w</p>
+      </section>
+
+      <!-- 1 · featured slot -->
+      <section class="obj screen screen-featured" id="featured" data-z="-2000" data-x="0" data-label="featured">
+        <div class="panel featured" id="featuredSlot">
+          <!-- rendered from ctfs.js -->
+        </div>
+      </section>
+
+      <!-- 2 · upcoming heading -->
+      <section class="obj screen screen-upcoming" id="upcoming" data-z="-4000" data-label="upcoming">
+        <p class="kicker">// queue</p>
+        <h2 class="section-title">coming soon</h2>
+        <p class="lede"><span id="upcomingCount">0</span> more ctfs are drifting in from further out. keep scrolling.</p>
+      </section>
+
+      <!-- 3 · upcoming cards are injected here by main.js, spiralling down the tunnel -->
+
+      <!-- 4 · about -->
+      <section class="obj screen screen-about" id="about" data-z="-11000" data-label="about">
+        <div class="panel about">
+          <p class="kicker">// readme</p>
+          <h2 class="section-title">what is this</h2>
+          <p>coyne ctf is a small, independent series of capture the flag competitions. each one is a self-contained set of challenges: find the bug, break the crypto, reverse the binary, and pull out the flag.</p>
+          <div class="rules">
+            <div><h3>flags</h3><p>look like <code id="flagFormat">coyne{...}</code> unless a challenge says otherwise.</p></div>
+            <div><h3>play fair</h3><p>no attacking the infrastructure, no sharing flags between teams, no brute-forcing the scoreboard.</p></div>
+            <div><h3>everyone</h3><p>students, pros, first-timers. if you're curious, you're the target audience.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · end -->
+      <section class="obj screen screen-end" id="end" data-z="-13000" data-label="end">
+        <p class="kicker">// eof</p>
+        <h2 class="section-title">end of transmission</h2>
+        <p class="lede">more dimensions unlock when the next ctf goes live.</p>
+        <div class="end-links">
+          <a class="btn" href="https://willcoyne.us">willcoyne.us</a>
+          <a class="btn btn-ghost" href="#" data-goto="hero">return to origin</a>
+        </div>
+        <p class="fine">&copy; <span id="year"></span> coyne ctf</p>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="scroll-space" id="scrollSpace" aria-hidden="true"></div>
+
+  <script src="ctfs.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
